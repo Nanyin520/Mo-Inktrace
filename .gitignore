@@ -1,0 +1,48 @@
+# Build artifacts / packaging
+build/
+dist/
+*.spec
+installer/*.exe
+installer/*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime data / secrets (never commit)
+ledger.db
+ledger.db-*
+master.key
+*.key
+*.pem
+*.pfx
+data/
+*.sqlite
+*.sqlite3
+
+# Temporary files / local tests
+/_*.py
+/_*.png
+/_*.jpg
+/_*.jpeg
+/_*.pdf
+/_*.log
+/_*.txt
+!requirements.txt
+tmp/
+test_out/
+docs/_demo/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
