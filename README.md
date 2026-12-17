@@ -5,7 +5,11 @@
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0ea5a4)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 
+**中文** · [English](#english)
+
 给 PNG / JPEG 图片嵌入**隐形盲水印**的 Windows 桌面工具，面向原创作者、摄影师、设计与内容团队的自证溯源场景：**一人一码**、台账自动记录、截图/裁剪/旋转/镜像/局部遮挡后仍可定位并恢复水印编号，一键导出中英文《电子数据取证报告》PDF。
+
+简单说，它的用途就是**给图片加水印**：和直接贴在图片角落的文字、Logo 不同，Mo-Inktrace 写入的是一层**肉眼看不见的水印**（通常也叫“盲水印”）——嵌入后的图片看起来和原图几乎一样，没有可见标记，也不影响正常发布和使用。当图片被截图、裁剪、压缩、旋转、镜像或局部涂抹后，把可疑图片放进软件溯源，就能读出隐藏的水印编号，并对应到当时发给的接收人。
 
 > **By Nanyin** · GitHub: [@Nanyin520](https://github.com/Nanyin520) · 本工具输出的是技术材料，不构成法律意见。
 
@@ -116,3 +120,48 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 - 作者：**By Nanyin** · [github.com/Nanyin520](https://github.com/Nanyin520)
 - 许可：[MIT License](LICENSE) · Copyright (c) 2026 Nanyin
 - 版本记录见 [CHANGELOG.md](CHANGELOG.md)
+
+---
+
+## English
+
+**Mo-Inktrace** is a Windows desktop tool for embedding **invisible watermarks** into PNG and JPEG images. It is built for creators, photographers, designers, and content teams who want to prove ownership and trace leaked images: every recipient gets a unique watermark ID, all records are kept in a local ledger, and the hidden ID can still be recovered after screenshots, cropping, resizing, rotation, mirroring, painting, or mosaic redaction. One-click export of evidence reports as Chinese or English PDF is included.
+
+Put simply, it **watermarks your images invisibly**. Unlike a visible logo or text stamp, the embedded watermark cannot be seen by the naked eye: the output looks almost identical to the original image, with no visible marks and no impact on normal publishing. If the image is later screenshotted, cropped, compressed, rotated, mirrored, or partially painted over, upload the suspect image to the tool and it will recover the hidden watermark ID and map it back to the recipient it was issued to.
+
+### Features
+
+- **Invisible watermark embedding**: batch drag-and-drop for PNG / JPEG, keep original format or convert PNG ⇄ JPEG, preserve EXIF / ICC and RGBA transparency.
+- **One recipient, one code**: each recipient gets a unique watermark ID stored in the local ledger.
+- **Robust tracing**: direct extraction, automatic 90° / 180° / 270° rotation and mirror detection, multi-scale NCC localization for half-cropped or enlarged screenshots, and block-median voting against painting and mosaic redaction.
+- **Lightweight stack**: pure `numpy` + `Pillow` watermarking and registration, with no OpenCV or blind-watermark dependency.
+- **Local ledger**: SQLite records with SHA-256 hash chain and Ed25519 signatures; integrity verification, CSV export, archive/hide and permanent-delete options, double-click to open output files.
+- **Evidence reports**: PDF export in Chinese or English, including original/suspect images, hashes, matched ID, recipient, location similarity percentage, signature verification, and timestamp disclaimer.
+- **Bilingual UI**: Chinese by default, switch to English with one click.
+- **Built-in tutorial**: a full usage guide and ledger deletion notes are available on the About page.
+
+### Download
+
+Get the latest installer from [Releases](https://github.com/Nanyin520/Mo-Inktrace/releases/latest):
+
+- `Mo-Inktrace-Setup-0.1.0.exe` (about 37 MB, Windows 10/11 x64)
+- Chinese / English installer wizard
+- Or run from source with `run_dev.bat` after installing dependencies
+
+### Quick start
+
+1. **Embed**: open the Embed page, add PNG/JPEG files, enter a recipient (e.g. `Company A - Zhang San`), channel, and note, then click Start. Watermarked files are saved to a `watermarked` folder next to the originals and added to the ledger automatically.
+2. **Trace**: open the Trace page, choose a suspect image, and click Start. If matched, the app shows the watermark ID, recipient, original image, embed time, and recovery method. Export a Chinese or English PDF report from the bottom-right button.
+3. **Ledger**: search records, verify integrity, export CSV, open the ledger folder, archive/hide or permanently delete selected rows, or double-click a row to open its watermarked output file.
+
+> Local data is stored at `%LOCALAPPDATA%\Inktrace\ledger.db` and can be overridden with `INKTRACE_DATA_DIR`. The `master.key` and signing private key are protected by Windows DPAPI for the current user. Back up the data folder before migrating or reinstalling Windows. The installer ships with no ledger, keys, or sample images.
+
+### Limitations
+
+- Very small crops (far less than half the image), redaction covering more than about half the picture, downscaling to ~100 px, or full repainting may destroy the watermark; when destroyed, the tool only reports a pHash similarity clue, which is not identity proof on its own.
+- Timestamps use local system time and are not backed by a trusted timestamp authority. For litigation, combine with notarization or a trusted timestamp service.
+- Windows 10/11 x64 only.
+
+### License
+
+MIT License · Copyright (c) 2026 Nanyin · [github.com/Nanyin520](https://github.com/Nanyin520)
