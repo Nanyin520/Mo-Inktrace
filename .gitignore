@@ -38,6 +38,8 @@ data/
 tmp/
 test_out/
 docs/_demo/
+/run_local.bat
+/run_local_debug.bat
 
 # OS / editors
 .DS_Store
