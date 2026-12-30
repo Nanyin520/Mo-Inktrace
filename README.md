@@ -115,7 +115,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 - 仅支持 Windows 10/11 x64。
 - 安装包未附带任何台账、密钥或测试图片；首次运行时才会在本机生成数据目录。
 
-## 致谢与许可
+## 许可
 
 - 作者：**By Nanyin** · [github.com/Nanyin520](https://github.com/Nanyin520)
 - 许可：[MIT License](LICENSE) · Copyright (c) 2026 Nanyin
